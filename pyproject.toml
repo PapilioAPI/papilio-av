@@ -1,46 +1,43 @@
 [build-system]
-requires = ["hatchling>=1.32,<2"]
+requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
 name = "papilio-av"
 version = "0.1.0.dev0"
 description = "Audio and video processing, encoding and quality controls"
-readme = "README.md"
 requires-python = ">=3.11"
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = []
+dependencies = ["papilio-files==0.1.0.dev0", "av>=18,<19", "numpy>=1.26,<3", "Pillow>=11,<14"]
+
+[project.optional-dependencies]
+sound = ["mutagen>=1.47,<2", "pedalboard>=0.9.20,<1", "pyloudnorm>=0.2,<1"]
+all = ["papilio-av[sound]"]
+
+[dependency-groups]
+test = ["pytest>=9,<10", "anyio>=4.12,<5"]
+dev = ["ruff>=0.15,<1", "pyright>=1.1.390,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["papilio_av"]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E","F","I"]
+[tool.pyright]
+include = ["papilio_av", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [project.urls]
 Source = "https://github.com/PapilioAPI/papilio-av"
+Documentation = "https://github.com/PapilioAPI/papilio-av/tree/main/docs"
 Issues = "https://github.com/PapilioAPI/papilio-av/issues"
 
-[dependency-groups]
-test = ["pytest>=9,<10"]
-dev = [
-    { include-group = "test" },
-    "pyright>=1.1.390,<2",
-    "ruff>=0.15,<1",
-]
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/papilio_av"]
-
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "assets", "LICENSE", "README.md", "README.fa.md", "pyproject.toml"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "--import-mode=importlib --strict-markers"
-
-[tool.ruff]
-target-version = "py311"
-
-[tool.ruff.lint]
-select = ["E", "F", "I"]
-
-[tool.pyright]
-include = ["src", "tests"]
-pythonVersion = "3.11"
-typeCheckingMode = "strict"
+only-include = ["papilio_av", "tests", "docs", "assets", "benchmarks", "scripts", "typings", "CHANGELOG.md", "LICENSE", "README.md", "README.fa.md", "SECURITY.md", "CONTRIBUTING.md", "ARCHITECTURE.md", "pyproject.toml"]
