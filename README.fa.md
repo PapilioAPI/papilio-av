@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio AV">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio AV">
   </picture>
   <h1>Papilio AV</h1>
 </div>
@@ -12,9 +12,9 @@
 
 کدک و کیفیت مقصد را تعیین کنید. تبدیل با PyAV انجام می‌شود و به پشتیبانی نسخهٔ نصب‌شده از کدک انتخابی نیاز دارد.
 
-## نصب از سورس
+## نصب از کد محلی
 
-نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+پایتون >=3.11 · دستور را از ریشهٔ مخزن در یک محیط مجازی اجرا کنید.
 
 ```sh
 python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" .
@@ -40,5 +40,9 @@ assert settings.crf == 21
 ```sh
 python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" ".[sound]"
 ```
+
+## بسته‌های مرتبط
+
+[`papilio-files`](https://github.com/PapilioAPI/papilio-files) · [`papilio-image`](https://github.com/PapilioAPI/papilio-image) · [همهٔ بسته‌های Papilio](https://github.com/PapilioAPI/papilio/blob/main/README.fa.md#ابزارهای-اکوسیستم)
 
 [راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-av/issues)
