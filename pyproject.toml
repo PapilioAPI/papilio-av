@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-av"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Audio and video processing, encoding and quality controls"
 requires-python = ">=3.11"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["papilio-files==0.1.0.dev0", "av>=18,<19", "numpy>=1.26,<3", "Pillow>=11,<14"]
+dependencies = ["papilio-files==0.1.0", "av>=18,<19", "numpy>=1.26,<3", "Pillow>=11,<14"]
 
 [project.optional-dependencies]
 sound = ["mutagen>=1.47,<2", "pedalboard>=0.9.20,<1", "pyloudnorm>=0.2,<1"]
@@ -41,3 +41,6 @@ Issues = "https://github.com/PapilioAPI/papilio-av/issues"
 
 [tool.hatch.build.targets.sdist]
 only-include = ["papilio_av", "tests", "docs", "assets", "benchmarks", "scripts", "typings", "CHANGELOG.md", "LICENSE", "README.md", "README.fa.md", "SECURITY.md", "CONTRIBUTING.md", "ARCHITECTURE.md", "pyproject.toml"]
+
+[tool.flow.test]
+extras = ["sound"]
